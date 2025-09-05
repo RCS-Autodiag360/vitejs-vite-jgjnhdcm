@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { 
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; 
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+
+.dashboard-grid { 
+  display: grid; 
+  gap: 2rem; 
+  grid-template-columns: 1fr; 
+  margin-top: 2rem;
+}
+@media (min-width: 640px) { 
+  .dashboard-grid { 
+    grid-template-columns: repeat(2, 1fr); 
+  } 
+}
+@media (min-width: 1024px) { 
+  .dashboard-grid { 
+    grid-template-columns: repeat(5, 1fr); 
+  } 
+}
+
+/* AutoDiag360 base */
+:root {
+  --ad-primary: #3b82f6;
+  --ad-primary-dark: #1d4ed8;
+  --ad-secondary: #6366f1;
+  --ad-muted: #64748b;
+  --ad-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  --ad-card-bg: rgba(255, 255, 255, 0.95);
+  --ad-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --ad-shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15);
+  --ad-border-radius: 16px;
+  --ad-border-radius-lg: 24px;
+}
+
+body { background: var(--ad-bg); }
+
+.card { 
+  background: var(--ad-card-bg); 
+  border-radius: var(--ad-border-radius); 
+  box-shadow: var(--ad-shadow);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--ad-shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Animations et transitions globales */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #94a3b8, #64748b);
+}
+
+/* Focus states améliorés */
+input:focus, select:focus, textarea:focus, button:focus {
+  outline: 2px solid var(--ad-primary);
+  outline-offset: 2px;
+}
+
+/* Boutons avec styles améliorés */
+button {
+  font-weight: 600;
+  letter-spacing: 0.025em;
+}
+
+/* Amélioration des formulaires */
+input, select, textarea {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Responsive design amélioré */
+@media (max-width: 768px) {
+  .dashboard-grid {
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+  }
+  
+  body {
+    font-size: 14px;
+  }
+}
